@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Cities Trip Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇮🇳 Indian Cities Trip Planner</h1>
+            <p>Plan your perfect trip to India's top 8 cities</p>
+        </header>
+        
+        <main>
+            <section class="city-selection">
+                <h2>Select a City</h2>
+                <select id="citySelect" onchange="loadCityDestinations()">
+                    <option value="">-- Choose a City --</option>
+                </select>
+            </section>
+            
+            <section class="destinations" id="destinationsSection" style="display: none;">
+                <h2>Destination Spots</h2>
+                <div id="destinationsList"></div>
+            </section>
+            
+            <section class="budget-calculator" id="budgetSection" style="display: none;">
+                <h2>Budget Calculator</h2>
+                <div class="form-group">
+                    <label for="days">Number of Days:</label>
+                    <input type="number" id="days" min="1" value="3" onchange="calculateBudget()">
+                </div>
+                <div class="form-group">
+                    <label for="dailyExpense">Daily Food Expense (INR):</label>
+                    <input type="number" id="dailyExpense" min="0" value="1000" onchange="calculateBudget()">
+                </div>
+                <div class="form-group">
+                    <label>Selected Destinations:</label>
+                    <div id="selectedDestinations"></div>
+                </div>
+                <button onclick="calculateBudget()" class="btn-calculate">Calculate Total Budget</button>
+                <div id="budgetResult" class="budget-result"></div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
